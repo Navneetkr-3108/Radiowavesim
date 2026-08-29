@@ -2,8 +2,6 @@
 
 A standalone desktop GUI application that simulates sending files (images, text, and audio) over a radio link. It calculates real-world RF path loss and visually demonstrates how distance, frequency, and transmit power affect data integrity — corrupting the file in real-time as the signal degrades.
 
-> **Built as a College Engineering Capstone Project**
-
 ---
 
 ## 📑 Table of Contents
@@ -231,38 +229,6 @@ Asymmetric placement makes the **longer hop** the bottleneck.
 ```
 0 relays → 42.4%  |  1 relay → 72.5%  |  2 relays → 84.2%
 ```
-
----
-
-## File Corruption — Visual Demonstration
-
-### Image Corruption (`.jpg`, `.png`)
-
-| Loss Level | Effect |
-|---|---|
-| 60% of corrupted pixels | Set to **black** (lost data) |
-| 40% of corrupted pixels | Set to **random RGB** (noise) |
-| Loss > 30% | **Scanline artifacts** (horizontal noise bands) |
-| 0% data received | Entire image replaced with static |
-
-### Text Corruption (`.txt`)
-
-Non-whitespace characters are randomly replaced with glitch symbols: `#?*@!&░▒▓█~^<>{}|`. Whitespace and newlines are preserved.
-
-### Audio Corruption (`.mp3`, `.wav`)
-
-Audio is corrupted in **blocks** of ~200–1000 samples (~5–25 ms at 44.1 kHz):
-
-| Loss Level | Effect |
-|---|---|
-| 60% of corrupted blocks | **Silence** (dropout) |
-| 40% of corrupted blocks | **Random noise burst** (static) |
-| 0% data received | Entire audio replaced with noise |
-
-The app displays two waveforms (original and corrupted) and provides **Play Original**, **Play Corrupted**, and **Stop** buttons.
-
----
-
 ## Application Layout
 
 ```
@@ -317,18 +283,6 @@ radiosim_capstone/
 
 ---
 
-## Viva Quick Reference
-
-| Question | Answer |
-|---|---|
-| What formula do you use for path loss? | FSPL(dB) = 32.44 + 20·log₁₀(f_MHz) + 20·log₁₀(d_km) |
-| Where does 32.44 come from? | From converting (4π/c)² to dB with f in MHz and d in km |
-| What is the noise floor? | −100 dBm — the minimum detectable signal level of the receiver |
-| How do relays help? | They split a long link into shorter hops, reducing FSPL per hop. Each relay regenerates at full Tx power. |
-| Why does higher frequency = more loss? | Shorter wavelengths → smaller effective antenna aperture → less energy captured |
-| What determines overall quality with relays? | The weakest (longest) hop — it's the bottleneck |
-| How is audio corrupted? | Block-level corruption: random chunks become silence (dropout) or noise bursts (static) |
-| What is dBm? | Decibels relative to 1 milliwatt. 0 dBm = 1 mW, 30 dBm = 1 W |
 
 ---
 
