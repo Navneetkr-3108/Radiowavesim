@@ -19,7 +19,6 @@ A standalone desktop GUI application that simulates sending files (images, text,
 - [File Corruption — Visual Demonstration](#file-corruption--visual-demonstration)
 - [Application Layout](#application-layout)
 - [Project Structure](#project-structure)
-- [Viva Quick Reference](#viva-quick-reference)
 
 ---
 
