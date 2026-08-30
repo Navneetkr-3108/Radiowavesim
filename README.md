@@ -281,10 +281,3 @@ radiosim_capstone/
 | GUI Application | `RadioSimApp` class — CustomTkinter interface with sliders, preview, and playback |
 
 ---
-
-
----
-
-## License
-
-This project is for educational purposes (college capstone). Feel free to use and modify.
